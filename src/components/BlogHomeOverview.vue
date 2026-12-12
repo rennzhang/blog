@@ -8,8 +8,8 @@
           </a>
         </div>
         <div class="item userinfo-profile-box">
-          <a href="http://renkin.cn" title="Renkin">
-            <img src="../styles/logo.png" alt="" class="userinfo-profile" />
+          <a href="/" title="博客首页">
+            <img src="../styles/logo.png" alt="Ryan Zhang 的博客首页" class="userinfo-profile" />
           </a>
         </div>
         <div class="flex-center mb-2 item">

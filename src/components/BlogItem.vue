@@ -16,7 +16,7 @@
             <span class="author ">
               <img
                 src="../styles/logo.png"
-                alt="本文作者renkin"
+                alt=""
                 class="profile"
               />
 

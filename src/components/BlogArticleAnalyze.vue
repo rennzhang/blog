@@ -12,7 +12,7 @@
   <div class="meta-des" ref="$des" id="hack-article-des">
     <!-- TODO：是否需要原创？转载等标签，理论上可以添加标签解决，可以参考 charles7c -->
     <span v-if="author && !hiddenAuthor" class="mb-2 author">
-      <img src="../styles/logo.png" alt="本文作者renkin" class="profile" />
+      <img src="../styles/logo.png" alt="" class="profile" />
       <a
         class="link"
         :href="currentAuthorInfo.url"
