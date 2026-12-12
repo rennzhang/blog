@@ -1,4 +1,5 @@
 ---
+id: 'ywzdna'
 group:
  title: 疑难杂症
 tags:

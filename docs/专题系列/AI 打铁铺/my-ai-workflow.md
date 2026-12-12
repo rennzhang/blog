@@ -1,4 +1,5 @@
 ---
+id: 'cyzwcf'
 group:
   title: AI 打铁铺
 tags:

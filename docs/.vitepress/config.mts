@@ -1,17 +1,25 @@
 import path from "path";
 import { defineConfig } from "@blog/theme/node";
 import packageJSON from "../../package.json";
-import { blogTheme, extraHead } from "./blog-theme";
+import { baseUrl, blogTheme, extraHead, rewrites } from "./blog-theme";
 import Components from "unplugin-vue-components/vite";
 import AutoImport from "unplugin-auto-import/vite";
 import UnoCSS from "unocss/vite";
 import Icons from "unplugin-icons/vite";
 import IconsResolver from "unplugin-icons/resolver";
-import { SearchPlugin } from "vitepress-plugin-search";
 import { postsHMRPlugin } from "./plugins/posts-hmr";
 import { blogContentPlugin } from "../../src/utils/node/vitePlugins";
 export default defineConfig({
   extends: blogTheme,
+  cleanUrls: true,
+  rewrites,
+  sitemap: { hostname: baseUrl },
+  transformPageData(page) {
+    if (page.relativePath === "404.md") return;
+    const route = page.relativePath.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
+    const href = new URL(route, `${baseUrl}/`).href;
+    (page.frontmatter.head ??= []).push(["link", { rel: "canonical", href }]);
+  },
   lang: "zh-cn",
   title: "Renkin",
   titleTemplate: "扯淡日记",
@@ -45,15 +53,15 @@ export default defineConfig({
     plugins: [
       blogContentPlugin(),
       postsHMRPlugin(), // 添加 posts.json 热更新插件
-      SearchPlugin({
-        previewLength: 62,
-        buttonLabel: "Search",
-        placeholder: "Search docs",
-        allow: [],
-        ignore: [],
-        // encode: false,
-        tokenize: "full",
-      }),
+      {
+        name: "blog-permalinks",
+        configureServer(server) {
+          const refresh = (file: string) => {
+            if (file.endsWith(".md")) server.watcher.emit("change", __filename);
+          };
+          server.watcher.on("add", refresh).on("unlink", refresh);
+        },
+      },
       Icons(),
       UnoCSS(),
       // https://github.com/antfu/unplugin-auto-import
@@ -123,7 +131,7 @@ export default defineConfig({
           },
           {
             text: "我的开源",
-            link: "/专题系列/其他/我的开源/",
+            link: "/p/tfs847",
           },
         ],
       },

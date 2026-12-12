@@ -1,5 +1,6 @@
 import type { Theme } from '@blog/theme'
 import { getThemeConfig } from '@blog/theme/node'
+import { articleRewrites } from './permalinks.mjs'
 
 export const workConfig: Theme.UserWorks = {
   title: '个人项目/线上作品',
@@ -135,7 +136,8 @@ export const workConfig: Theme.UserWorks = {
   ]
 }
 
-const baseUrl = 'https://renkin.cn'
+export const rewrites = articleRewrites()
+export const baseUrl = 'https://blog.zraidev.com'
 const RSS: Theme.RSSOptions = {
   title: 'Renkin 的扯淡日记',
   baseUrl,

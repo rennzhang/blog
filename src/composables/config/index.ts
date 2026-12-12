@@ -39,6 +39,7 @@ export type ThemeableImage =
 
 export namespace Theme {
   export interface PageMeta {
+    id?: string
     title: string
     date: string
     tag?: string[]
@@ -75,6 +76,7 @@ export namespace Theme {
   }
   export interface PageData {
     route: string
+    directory: string
     meta: PageMeta
   }
   export interface activeTag {

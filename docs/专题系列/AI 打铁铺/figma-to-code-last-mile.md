@@ -1,4 +1,5 @@
 ---
+id: '2zv8w4'
 group:
   title: AI 打铁铺
 tags:

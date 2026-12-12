@@ -1,4 +1,5 @@
 ---
+id: 'smc4hv'
 hiddenInHome: true
 description: 详细介绍首页&文章相关的各个配置项
 title: 🔧 主题配置 - 首页&文章
@@ -184,7 +185,7 @@ cover: false
 可以通过下面的 `hiddenCover` 隐藏文章页的展示
 
 ### hiddenCover
-`hiddenCover` 控制是否展示当前文章的封面，全局配置开关见 [article.hiddenCover](./global.md#article)
+`hiddenCover` 控制是否展示当前文章的封面，全局配置开关见 [article.hiddenCover](/p/s36ahw#article)
 ```md
 ---
 hiddenCover: true
@@ -225,10 +226,10 @@ author: Renkin
 
 ![图片](https://img.cdn.sugarat.top/mdImg/MTY3MzE4MjA0ODcxMA==673182048710)
 
-如果没有单独设置则会默认使用全局的 `author` 配置，这个在 [全局配置: author](./global.md#author) 有介绍
+如果没有单独设置则会默认使用全局的 `author` 配置，这个在 [全局配置: author](/p/s36ahw#author) 有介绍
 
 ### readingTime
-单独设置是否展示文章的预计阅读时间，全局配置开关见 [article.readingTime](./global.md#article)
+单独设置是否展示文章的预计阅读时间，全局配置开关见 [article.readingTime](/p/s36ahw#article)
 
 ```md
 ---

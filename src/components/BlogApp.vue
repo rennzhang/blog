@@ -40,6 +40,14 @@ const goHome = () => {
 };
 
 onMounted(updateActiveTag);
+onMounted(() => {
+  if (!import.meta.env.PROD) return;
+  const initialCanonical = document.head.querySelector('link[rel="canonical"]');
+  const stop = watch(() => route.data, () => {
+    initialCanonical?.remove();
+    stop();
+  });
+});
 watch(route, () => {
   console.group("Renkin blog log: [route changed]");
   console.log("content:", route);

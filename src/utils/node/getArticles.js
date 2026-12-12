@@ -128,23 +128,6 @@ function getArticles(cfg) {
   const srcDir = cfg?.srcDir || process.argv.slice(2)?.[1] || ".";
   const files = import_fast_glob.default.sync(`${srcDir}/**/*.md`, { ignore: ["node_modules"] });
   const data = files.map((v) => {
-    let route = v.replace(".md", "");
-    if (route.startsWith("./")) {
-      route = route.replace(
-        new RegExp(
-          `^\\.\\/${import_path.default.join(srcDir, "/").replace(new RegExp(`\\${import_path.default.sep}`, "g"), "/")}`
-        ),
-        ""
-      );
-    } else {
-      route = route.replace(
-        new RegExp(
-          `^${import_path.default.join(srcDir, "/").replace(new RegExp(`\\${import_path.default.sep}`, "g"), "/")}`
-        ),
-        ""
-      );
-    }
-    pageMap.set(`/${route}`, v);
     const fileContent = import_fs.default.readFileSync(v, "utf-8");
     const { data: frontmatter } = (0, import_gray_matter.default)(fileContent, {
       excerpt: true
@@ -152,6 +135,9 @@ function getArticles(cfg) {
     const meta = {
       ...frontmatter
     };
+    const source = import_path.default.relative(srcDir, v).split(import_path.default.sep).join("/");
+    const route = meta.id ? `/p/${meta.id}` : `/${source.replace(/\.md$/, "").replace(/\/index$/, "/")}`;
+    pageMap.set(route, v);
     if (!meta.title) {
       meta.title = getDefaultTitle(fileContent);
     }
@@ -173,7 +159,8 @@ function getArticles(cfg) {
       meta.recommend = false;
     }
     return {
-      route: `/${route}`,
+      route,
+      directory: import_path.default.posix.dirname(source),
       meta
     };
   }).filter((v) => v.meta.layout !== "home");

@@ -1,4 +1,5 @@
 ---
+id: 'tfs847'
 title: codemirror-editor-vue3：在 Vue 3 中集成 CodeMirror 文本编辑器的完美选择
 sidebar: false
 description: "这是一个在 Vue 3 中集成 CodeMirror 文本编辑器的完美选择。

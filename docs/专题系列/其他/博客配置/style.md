@@ -1,4 +1,5 @@
 ---
+id: 'mc9de9'
 hiddenInHome: true
 description: 介绍一下自定义主题的部分样式
 title: 🔧 主题配置 - 样式配置
@@ -89,7 +90,7 @@ vitepress 最新的默认主题色偏紫色，看着感觉有点不习惯
 
 ![](https://img.cdn.sugarat.top/mdImg/MTY5MTkyODQ0ODUzOQ==691928448539)
 
-主题包内置了一些主题色，可以自行选择，详见[全局配置:themeColor](./global.md#themecolor)
+主题包内置了一些主题色，可以自行选择，详见[全局配置:themeColor](/p/s36ahw#themecolor)
 
 如果内置的不满足要求，也可以进行自定义，自定义的方式是通过覆盖变量的方式
 

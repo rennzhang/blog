@@ -1,4 +1,5 @@
 ---
+id: 'e7ck4m'
 hiddenInHome: true
 description: 详细介绍主题提供的组件能力
 title: 🔧 主题配置 - 组件能力
@@ -139,7 +140,7 @@ b content 2
 
 用于作品列表展示
 
-效果如下，详见 [个人作品展示](./../work.md)
+效果如下
 
 ![](https://img.cdn.sugarat.top/mdImg/MTY4NzA4ODczMzkwNg==687088733906)
 

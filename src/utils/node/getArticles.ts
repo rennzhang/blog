@@ -16,33 +16,6 @@ export function getArticles(cfg?: Partial<Theme.BlogConfig>) {
   // 文章数据
   const data = files
     .map((v) => {
-      let route = v
-        // 处理文件后缀名
-        .replace('.md', '')
-
-      // 去除 srcDir 处理目录名
-      if (route.startsWith('./')) {
-        route = route.replace(
-          new RegExp(
-            `^\\.\\/${path
-              .join(srcDir, '/')
-              .replace(new RegExp(`\\${path.sep}`, 'g'), '/')}`
-          ),
-          ''
-        )
-      } else {
-        route = route.replace(
-          new RegExp(
-            `^${path
-              .join(srcDir, '/')
-              .replace(new RegExp(`\\${path.sep}`, 'g'), '/')}`
-          ),
-          ''
-        )
-      }
-      // hack：RSS使用
-      pageMap.set(`/${route}`, v)
-
       const fileContent = fs.readFileSync(v, 'utf-8')
       // TODO：摘要生成优化
       const { data: frontmatter } = matter(fileContent, {
@@ -52,6 +25,9 @@ export function getArticles(cfg?: Partial<Theme.BlogConfig>) {
       const meta: Partial<Theme.PageMeta> = {
         ...frontmatter
       }
+      const source = path.relative(srcDir, v).split(path.sep).join('/')
+      const route = meta.id ? `/p/${meta.id}` : `/${source.replace(/\.md$/, '').replace(/\/index$/, '/')}`
+      pageMap.set(route, v)
 
       if (!meta.title) {
         meta.title = getDefaultTitle(fileContent)
@@ -88,7 +64,8 @@ export function getArticles(cfg?: Partial<Theme.BlogConfig>) {
       }
 
       return {
-        route: `/${route}`,
+        route,
+        directory: path.posix.dirname(source),
         meta
       }
     })

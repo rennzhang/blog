@@ -50,7 +50,7 @@
 
 <script lang="ts" setup>
 import { ref, computed } from "vue";
-import { useRoute, withBase } from "vitepress";
+import { useData, useRoute, withBase } from "vitepress";
 import { ElButton, ElLink } from "element-plus";
 // import { formatShowDate } from '../utils/client'
 import { useArticles, useBlogConfig } from "../composables/config/blog";
@@ -71,20 +71,14 @@ const emptyText = computed(() => recommend.value?.empty ?? "暂无相关文章")
 const docs = useArticles();
 
 const route = useRoute();
+const { page } = useData();
 type RecommendItem = (typeof docs.value)[0] & { route: string };
 const recommendList = computed(() => {
-  // 中文支持
-  const paths = decodeURIComponent(route.path).split("/");
+  const directory = page.value.filePath.split("/").slice(0, -1).join("/") || ".";
 
   const origin = docs.value
+    .filter((item) => item.directory === directory)
     .map((v) => ({ ...v, route: withBase(v.route) }))
-    // 过滤出公共路由前缀
-    // 限制为同路由前缀
-    .filter(
-      (v) =>
-        v.route.split("/").length === paths.length &&
-        v.route.startsWith(paths.slice(0, paths.length - 1).join("/")),
-    )
     // 过滤出带标题的
     .filter((v) => !!v.meta.title)
     // 过滤掉自己
@@ -119,8 +113,7 @@ const isCurrentDoc = (value: string) => {
 
 // 判断是否为汇总项
 const isSummaryItem = (item: RecommendItem) => {
-  console.log(`item`,item)
-  return item.route?.includes('/index')
+  return item.route.endsWith("/")
 };
 
 // 计算文章序号（排除汇总项）

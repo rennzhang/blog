@@ -38,6 +38,7 @@ type ThemeableImage = string | {
 };
 declare namespace Theme {
     interface PageMeta {
+        id?: string;
         title: string;
         date: string;
         tag?: string[];
@@ -73,6 +74,7 @@ declare namespace Theme {
     }
     interface PageData {
         route: string;
+        directory: string;
         meta: PageMeta;
     }
     interface activeTag {

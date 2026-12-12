@@ -1,4 +1,5 @@
 ---
+id: 'gr2643'
 group:
  title: 疑难杂症
 tags:

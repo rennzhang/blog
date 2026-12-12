@@ -1,4 +1,5 @@
 ---
+id: 's36ahw'
 hiddenInHome: true
 description: 详细介绍主题提供的全局能力
 title: 🔧 主题配置 - 全局
@@ -69,7 +70,7 @@ export default defineConfig({
 ## author
 * Type: `string`
 
-设置文章默认的作者名字，优先级低于[单独在文章中设置](./frontmatter.md#author)的情况
+设置文章默认的作者名字，优先级低于[单独在文章中设置](/p/smc4hv#author)的情况
 
 ```ts
 const blogTheme = getThemeConfig({
@@ -80,7 +81,7 @@ const blogTheme = getThemeConfig({
 ![图片](https://img.cdn.sugarat.top/mdImg/MTY3NDkxMzUxNzQxMg==674913517412)
 
 ## hotArticle
-用于控制首页右侧的精选文章内容，其中精选的文章由 [frontmatter: sticky](./frontmatter.md#sticky) 进行控制
+用于控制首页右侧的精选文章内容，其中精选的文章由 [frontmatter: sticky](/p/smc4hv#sticky) 进行控制
 
 ::: code-group
 

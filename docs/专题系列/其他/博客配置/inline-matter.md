@@ -1,4 +1,5 @@
 ---
+id: 'njz3h3'
 hiddenInHome: true
 description: 介绍Vitepress内置常用能力
 title: VitePress - 常用能力
@@ -8,7 +9,7 @@ readingTime: false
 recommend: 9
 prev:
   text: '🔧 主题配置 - 样式配置'
-  link: './style'
+  link: '/p/mc9de9'
 ---
 
 # 文章配置

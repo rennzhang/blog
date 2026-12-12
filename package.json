@@ -28,7 +28,7 @@
   ],
   "author": "sugar",
   "license": "MIT",
-  "homepage": "https://renkin.cn/",
+  "homepage": "https://blog.zraidev.com/",
   "scripts": {
     "start": "npm-run-all --parallel dev watch-content",
     "dev": "vitepress dev docs",

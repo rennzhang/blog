@@ -1,4 +1,5 @@
 ---
+id: 'gzjgqy'
 hiddenInHome: false
 description: JS Array 对应方法速查
 title: Array 速查
