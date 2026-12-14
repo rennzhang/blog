@@ -139,9 +139,9 @@ export const workConfig: Theme.UserWorks = {
 export const rewrites = articleRewrites()
 export const baseUrl = 'https://blog.zraidev.com'
 const RSS: Theme.RSSOptions = {
-  title: 'Renkin 的扯淡日记',
+  title: 'Ryan 的扯淡日记',
   baseUrl,
-  copyright: 'Copyright (c) 2023-present, Renkin',
+  copyright: 'Copyright (c) 2023-present, Ryan Zhang',
 }
 
 export const blogTheme = getThemeConfig({
@@ -172,7 +172,7 @@ export const blogTheme = getThemeConfig({
     }
   ],
   // 文章默认作者
-  author: 'Renkin',
+  author: 'Ryan Zhang',
   // 评论
   comment: {
     repo: 'rennzhang/blog',

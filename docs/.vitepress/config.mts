@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import path from "path";
 import { defineConfig } from "@blog/theme/node";
 import packageJSON from "../../package.json";
@@ -9,6 +11,12 @@ import Icons from "unplugin-icons/vite";
 import IconsResolver from "unplugin-icons/resolver";
 import { postsHMRPlugin } from "./plugins/posts-hmr";
 import { blogContentPlugin } from "../../src/utils/node/vitePlugins";
+
+const faviconVersion = createHash("sha256")
+  .update(readFileSync(path.join(__dirname, "../public/favicon.ico")))
+  .digest("hex")
+  .slice(0, 12);
+
 export default defineConfig({
   extends: blogTheme,
   cleanUrls: true,
@@ -21,10 +29,13 @@ export default defineConfig({
     (page.frontmatter.head ??= []).push(["link", { rel: "canonical", href }]);
   },
   lang: "zh-cn",
-  title: "Renkin",
-  titleTemplate: "扯淡日记",
-  description: "Renkin 的扯淡日记",
-  head: [...extraHead],
+  title: "Ryan",
+  titleTemplate: "Ryan 的扯淡日记",
+  description: "Ryan 的扯淡日记",
+  head: [
+    ["link", { rel: "icon", href: `/favicon.ico?v=${faviconVersion}` }],
+    ...extraHead,
+  ],
   vite: {
     server: {
       host: "0.0.0.0",
@@ -96,7 +107,7 @@ export default defineConfig({
     },
     footer: {
       message: `Power By <a target="_blank" href="https://theme.sugarat.top/"> @blog/theme@${packageJSON.version} </a>`,
-      copyright: "MIT License | Copyright © Renkin",
+      copyright: "MIT License | Copyright © Ryan Zhang",
     },
     nav: [
       {
